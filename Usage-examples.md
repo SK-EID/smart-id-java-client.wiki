@@ -27,11 +27,16 @@ Note that `verificationCode` should be displayed on the web page etc, so when th
 # Example of signature creation of unhashed data
 
 This is good case when we have some data that we want to sign, but it isn't in hashed form yet.
-We can use `SignableData`, provide it with the wanted hash algorithm and the SmartIdClient will deal with hashing itself.
+We can use `SignableData`, provide it with the wanted hash algorithm and the client will deal with thehashing itself.
 
 ```java
+SmartIdClient client = new SmartIdClient();
+client.setRelyingPartyUUID(relyingPartyUUID);
+client.setRelyingPartyName(relyingPartyName);
+client.setHostUrl("http://some.host:8888");
+
 SignableData dataToSign = new SignableData("Some raw data to sign".getBytes());
-    dataToSign.setHashType(HashType.SHA256);
+dataToSign.setHashType(HashType.SHA256);
 
 String verificationCode = dataToSign.calculateVerificationCode();
 
