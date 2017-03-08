@@ -15,6 +15,4 @@ SignableHash hashToSign = new SignableHash();
         .withSignableHash(hashToSign)
         .withCertificateLevel("ADVANCED")
         .sign();
-
-    assertValidSignatureCreated(signature);
 ```
