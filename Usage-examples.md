@@ -4,6 +4,11 @@ Here are examples of signature creation and authentication with Smart-ID Java cl
 # Signature creation of existing hash example
 
 ```java
+SmartIdClient client = new SmartIdClient();
+client.setRelyingPartyUUID(relyingPartyUUID);
+client.setRelyingPartyName(relyingPartyName);
+client.setHostUrl("http://some.host:8888");
+
 SignableHash hashToSign = new SignableHash();
 hashToSign.setHashType(HashType.SHA256);
 hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");
@@ -24,17 +29,12 @@ byte[] signature = signature.getValue();
 
 Note that `verificationCode` should be displayed on the web page etc, so when the person is signing on the mobile phone can verify if the verification code displayed on the phone matches with the one shown on the web page.
 
-# Example of signature creation of unhashed data
+# signature creation of unhashed data example
 
 This is good case when we have some data that we want to sign, but it isn't in hashed form yet.
 We can use `SignableData`, provide it with the wanted hash algorithm and the client will deal with thehashing itself.
 
 ```java
-SmartIdClient client = new SmartIdClient();
-client.setRelyingPartyUUID(relyingPartyUUID);
-client.setRelyingPartyName(relyingPartyName);
-client.setHostUrl("http://some.host:8888");
-
 SignableData dataToSign = new SignableData("Some raw data to sign".getBytes());
 dataToSign.setHashType(HashType.SHA256);
 
