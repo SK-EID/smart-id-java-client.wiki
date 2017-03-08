@@ -32,7 +32,7 @@ Note that `verificationCode` should be displayed on the web page etc, so when th
 # signature creation of unhashed data example
 
 This is good case when we have some data that we want to sign, but it isn't in hashed form yet.
-We can use `SignableData`, provide it with the wanted hash algorithm and the client will deal with thehashing itself.
+We can use `SignableData`, provide it with the wanted hash algorithm and the client will deal with the hashing itself.
 
 ```java
 SignableData dataToSign = new SignableData("Some raw data to sign".getBytes());
