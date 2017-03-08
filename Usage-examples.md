@@ -1,8 +1,7 @@
 # How to use it
 Here are examples of signature creation and authentication with Smart-ID Java client
 
-# Basic signature creation example
-This is a simple example of creating a signature from a existing hash
+# Basic signature creation of existing hash example
 
 ```java
 SignableHash hashToSign = new SignableHash();
@@ -13,6 +12,8 @@ String verificationCode = hashToSign.calculateVerificationCode();
 
 SmartIdSignature signature = client
     .createSignature()
+    .withRelyingPartyUUID(relyingPartyUuid)
+    .withRelyingPartyName(relyingPartyName)
     .withDocumentNumber(documentNumber)
     .withSignableHash(hashToSign)
     .withCertificateLevel("QUALIFIED")
@@ -22,3 +23,26 @@ byte[] signature = signature.getValue();
 ```
 
 Note that `verificationCode` should be displayed on the web page etc, so when the person is signing on the mobile phone can verify if the verification code displayed on the phone matches with the one shown on the web page.
+
+# Example of basic signature creation of unhashed data
+
+This is good case when we have some data that we want to sign, but it isn't in hashed form yet.
+We can use `SignableData`, provide it with the wanted hash algorithm and the SmartIdClient will deal with hashing itself.
+
+```java
+SignableData dataToSign = new SignableData("Some raw data to sign".getBytes());
+    dataToSign.setHashType(HashType.SHA256);
+
+String verificationCode = dataToSign.calculateVerificationCode();
+
+SmartIdSignature signature = client
+    .createSignature()
+    .withRelyingPartyUUID(relyingPartyUuid)
+    .withRelyingPartyName(relyingPartyName)
+    .withDocumentNumber(documentNumber)
+    .withSignableData(dataToSign)
+    .withCertificateLevel("QUALIFIED")
+    .sign();
+
+byte[] signature = signature.getValue();
+```
