@@ -1,0 +1,124 @@
+# How to use it
+Here are examples of authenticating and creating signature with Smart-ID Java client
+
+## Example of authentication
+
+```java
+// Client setup. These values are demo environment specific. Real values are obtainable when ordering the Smart-ID service
+SmartIdClient client = new SmartIdClient();
+client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
+client.setRelyingPartyName("DEMO");
+client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
+
+// identity of the person to be authenticated
+NationalIdentity identity = new NationalIdentity("EE", "31111111111");
+
+// New hash value must be created for each new authentication request
+AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
+
+authenticationHash.calculateVerificationCode());
+
+SmartIdAuthenticationResponse authenticationResponse = client
+    .createAuthentication()
+    .withNationalIdentity(identity) // or with person's document: .withDocumentNumber(PNOEE-31111111111-XXXX-X)
+    .withAuthenticationHash(authenticationHash)
+    .withCertificateLevel("QUALIFIED") // Certificate level can either be "QUALIFIED" or "ADVANCED"
+    .authenticate();
+
+AuthenticationResponseValidator authenticationResponseValidator = new AuthenticationResponseValidator();
+SmartIdAuthenticationResult authenticationResult = authenticationResponseValidator.validate(authenticationResponse);
+// authentication validity result
+boolean isValid = authenticationResult.isValid();
+
+// When the result is not valid then the reason(s) for invalidity are obtainable like this:
+List <String> errors = authenticationResult.getErrors();
+```
+
+Note that `verificationCode` should be displayed on the web page or some sort of web service, so the person signing through the Smart-ID mobile app can verify if the verification code displayed on the phone matches with the one shown on the web page.
+
+## Example of creating signature
+
+### Example of creating signature from existing hash
+
+```java
+SmartIdClient client = new SmartIdClient();
+client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
+client.setRelyingPartyName("DEMO");
+client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
+
+SignableHash hashToSign = new SignableHash();
+hashToSign.setHashType(HashType.SHA256);
+hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");
+
+String verificationCode = hashToSign.calculateVerificationCode();
+
+SmartIdSignature signature = client
+    .createSignature()
+    .withDocumentNumber(documentNumber)
+    .withSignableHash(hashToSign)
+    .withCertificateLevel("QUALIFIED")
+    .sign();
+
+byte[] signature = signature.getValue();
+```
+
+Note that `verificationCode` should be displayed on the web page or some sort of web service.
+
+### Example of creating signature from unhashed data
+
+This is good case when we have some data that we want to sign, but it isn't transformed into a hash yet.
+We can use `SignableData`, provide it with the wanted hash algorithm and the client will do the hashing for you.
+
+```java
+SignableData dataToSign = new SignableData("Some raw data to sign".getBytes());
+dataToSign.setHashType(HashType.SHA256);
+
+String verificationCode = dataToSign.calculateVerificationCode();
+
+SmartIdSignature signature = client
+    .createSignature()
+    .withDocumentNumber(documentNumber)
+    .withSignableData(dataToSign)
+    .withCertificateLevel("QUALIFIED")
+    .sign();
+
+byte[] signature = signature.getValue();
+```
+
+### Example of choosing a specific (device) certificate and then using it to create a signature
+
+1. Initiate certificate choice between multiple signing certificates the user may hold on his/her different mobile devices.
+
+```java
+SmartIdClient client = new SmartIdClient();
+client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
+client.setRelyingPartyName("DEMO");
+client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
+
+SmartIdCertificate certificateResponse = client
+    .getCertificate()
+    .withDocumentNumber(documentNumber)
+    .withCertificateLevel("Qualified")
+    .fetch();
+
+String documentNumber = certificateResponse.getDocumentNumber();
+```
+
+2. Create the signature with the chosen certificate.
+
+```java
+SignableHash hashToSign = new SignableHash();
+hashToSign.setHashType(HashType.SHA256);
+hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");;
+
+String verificationCode = dataToSign.calculateVerificationCode();
+
+SmartIdSignature signature = client
+    .createSignature()
+    .withDocumentNumber(documentNumber) // or national identity: .withNationalIdentity(nationalIdentity)
+    .withSignableHash(hashToSign)
+    .withCertificateLevel("QUALIFIED")
+    .sign();
+
+byte[] signature = signature.getValue();
+```
