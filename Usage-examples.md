@@ -1,7 +1,7 @@
 # How to use it
 Here are examples of signature creation and authentication with Smart-ID Java client
 
-# Basic signature creation of existing hash example
+# Signature creation of existing hash example
 
 ```java
 SignableHash hashToSign = new SignableHash();
@@ -24,7 +24,7 @@ byte[] signature = signature.getValue();
 
 Note that `verificationCode` should be displayed on the web page etc, so when the person is signing on the mobile phone can verify if the verification code displayed on the phone matches with the one shown on the web page.
 
-# Example of basic signature creation of unhashed data
+# Example of signature creation of unhashed data
 
 This is good case when we have some data that we want to sign, but it isn't in hashed form yet.
 We can use `SignableData`, provide it with the wanted hash algorithm and the SmartIdClient will deal with hashing itself.
