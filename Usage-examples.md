@@ -9,7 +9,7 @@ SignableHash hashToSign = new SignableHash();
 hashToSign.setHashType(HashType.SHA256);
 hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");
 
-String verificationCode = hashToSign.calculateVerificationCode(); // to display on a web page etc.
+String verificationCode = hashToSign.calculateVerificationCode();
 
 SmartIdSignature signature = client
     .createSignature()
@@ -20,3 +20,5 @@ SmartIdSignature signature = client
 
 byte[] signature = signature.getValue();
 ```
+
+Note that `verificationCode` should be displayed on the web page etc, so when the person is signing on the mobile phone can verify if the verification code displayed on the phone matches with the one shown on the web page.
