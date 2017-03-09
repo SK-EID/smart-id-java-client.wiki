@@ -87,7 +87,7 @@ byte[] signature = signature.getValue();
 
 ### Example of choosing a specific (device) certificate and then using it to create a signature
 
-1. Initiate certificate choice between multiple signing certificates the user may hold on his/her different mobile devices.
+1) Initiate certificate choice between multiple signing certificates the user may hold on his/her different mobile devices.
 
 ```java
 SmartIdClient client = new SmartIdClient();
@@ -97,14 +97,14 @@ client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 
 SmartIdCertificate certificateResponse = client
     .getCertificate()
-    .withDocumentNumber(documentNumber) // for person's identity: .withNationalIdentity(nationalIdentity)
+    .withDocumentNumber(documentNumber) // with person's identity: .withNationalIdentity(nationalIdentity)
     .withCertificateLevel("Qualified")
     .fetch();
 
 String documentNumber = certificateResponse.getDocumentNumber();
 ```
 
-2. Create the signature with the chosen certificate.
+2) Create the signature with the chosen certificate.
 
 ```java
 SignableHash hashToSign = new SignableHash();
