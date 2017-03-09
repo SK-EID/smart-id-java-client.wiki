@@ -56,7 +56,7 @@ SmartIdSignature signature = client
     .createSignature()
     .withDocumentNumber(documentNumber)
     .withSignableHash(hashToSign)
-    .withCertificateLevel("QUALIFIED")
+    .withCertificateLevel("QUALIFIED") // Certificate level can either be "QUALIFIED" or "ADVANCED"
     .sign();
 
 byte[] signature = signature.getValue();
@@ -97,7 +97,7 @@ client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 
 SmartIdCertificate certificateResponse = client
     .getCertificate()
-    .withDocumentNumber(documentNumber) // with person's identity: .withNationalIdentity(nationalIdentity)
+    .withDocumentNumber(PNOEE-31111111111-XXXX-X) // with person's identity: .withNationalIdentity(nationalIdentity)
     .withCertificateLevel("Qualified")
     .fetch();
 
