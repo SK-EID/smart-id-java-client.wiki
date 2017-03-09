@@ -36,7 +36,7 @@ List <String> errors = authenticationResult.getErrors();
 
 Note that `verificationCode` should be displayed on the web page or some sort of web service, so the person signing through the Smart-ID mobile app can verify if the verification code displayed on the phone matches with the one shown on the web page.
 
-## Example of creating signature
+## Examples of creating signature
 
 ### Example of creating signature from existing hash
 
