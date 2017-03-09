@@ -97,7 +97,7 @@ client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 
 SmartIdCertificate certificateResponse = client
     .getCertificate()
-    .withDocumentNumber(PNOEE-31111111111-XXXX-X) // with person's identity: .withNationalIdentity(nationalIdentity)
+    .withDocumentNumber(documentNumber) // with person's identity: .withNationalIdentity(nationalIdentity)
     .withCertificateLevel("Qualified")
     .fetch();
 
