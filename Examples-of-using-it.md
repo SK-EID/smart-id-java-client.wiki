@@ -97,7 +97,7 @@ client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 
 SmartIdCertificate certificateResponse = client
     .getCertificate()
-    .withDocumentNumber(documentNumber)
+    .withDocumentNumber(documentNumber) // for person's identity: .withNationalIdentity(nationalIdentity)
     .withCertificateLevel("Qualified")
     .fetch();
 
@@ -115,7 +115,7 @@ String verificationCode = dataToSign.calculateVerificationCode();
 
 SmartIdSignature signature = client
     .createSignature()
-    .withDocumentNumber(documentNumber) // or national identity: .withNationalIdentity(nationalIdentity)
+    .withDocumentNumber(documentNumber)
     .withSignableHash(hashToSign)
     .withCertificateLevel("QUALIFIED")
     .sign();
