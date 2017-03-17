@@ -32,9 +32,10 @@ SmartIdAuthenticationResponse authenticationResponse = client
     .authenticate();
 ```
 
-Note that `verificationCode` should be displayed on the web page or some sort of web service, so the person signing through the Smart-ID mobile app can verify if the verification code displayed on the phone matches with the one shown on the web page.
 
-In addition to national identity there is also possibilty to authenticate with document number instead:
+>**Note** that `verificationCode` should be displayed on the web page or some sort of web service, so the person signing through the Smart-ID mobile app can verify if the verification code displayed on the phone matches with the one shown on the web page.
+
+In addition to national identity there is also possibilty to authenticate with document number:
 
 ```java
 String documentNumber = "PNOEE-1111111111-XXXX-XX";
@@ -144,4 +145,38 @@ SmartIdSignature signature = client
     .sign();
 
 byte[] signature = signature.getValue();
+```
+
+## Network connection configuration of the client
+
+As Smart-ID Java client uses Jersey client for network communication underneath, we've exposed Jersey API for network connection configuration.
+
+Here's an example how to configure custom socket timeouts for the Smart-ID client:
+
+```java
+SmartIdClient client = new SmartIdClient();
+// ...
+
+ClientConfig clientConfig = new ClientConfig());
+clientConfig.property(ClientProperties.CONNECT_TIMEOUT, 5000);
+clientConfig.property(ClientProperties.READ_TIMEOUT, 5000);
+
+client.setNetworkConnectionConfig(clientConfig);
+```
+
+And here's an example how to use Apache Http Client with custom timeouts as the HTTP connector instead of the default `HttpUrlConnection`:
+
+```java
+SmartIdClient client = new SmartIdClient();
+// ...
+
+ClientConfig clientConfig = new ClientConfig().connectorProvider(new ApacheConnectorProvider());
+RequestConfig reqConfig = RequestConfig.custom()
+    .setConnectTimeout(5000)
+    .setSocketTimeout(5000)
+    .setConnectionRequestTimeout(5000)
+    .build();
+clientConfig.property(ApacheClientProperties.REQUEST_CONFIG, reqConfig);
+
+client.setNetworkConnectionConfig(clientConfig);
 ```
