@@ -86,7 +86,7 @@ SmartIdSignature signature = client
 byte[] signature = signature.getValue();
 ```
 
-Note that `verificationCode` should be displayed on the web page or some sort of web service.
+>**Note** that `verificationCode` should be displayed on the web page or some sort of web service.
 
 ### Example of creating signature from unhashed data
 
