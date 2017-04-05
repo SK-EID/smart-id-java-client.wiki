@@ -119,10 +119,12 @@ client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
 client.setRelyingPartyName("DEMO");
 client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 
+NationalIdentity identity = new NationalIdentity("EE", "31111111111");
+
 SmartIdCertificate certificateResponse = client
     .getCertificate()
     .withDocumentNumber(documentNumber)
-    .withCertificateLevel("Qualified")
+    .withNationalIdentity(identity)
     .fetch();
 
 String documentNumber = certificateResponse.getDocumentNumber();
