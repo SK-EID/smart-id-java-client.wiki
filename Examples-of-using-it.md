@@ -19,7 +19,7 @@ client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 // consists of country and personal identity code
 NationalIdentity identity = new NationalIdentity("EE", "31111111111");
 
-// For better security new hash value must be created for each new authentication request
+// For security reasons a new hash value must be created for each new authentication request
 AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
 
 String verificationCode = authenticationHash.calculateVerificationCode());
