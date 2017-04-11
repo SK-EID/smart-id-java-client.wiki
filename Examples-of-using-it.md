@@ -66,7 +66,7 @@ boolean isValid = authenticationResult.isValid();
 List <String> errors = authenticationResult.getErrors();
 ```
 
-When the authentication result is valid a session can now be created within the e-service or application. As the session logic and implementation may be different from system to system, this is something integrator has to do itself. `AuthenticationIdentity` can be helpful for obtaining information about the authenticated person when constructing the session.
+When the authentication result is valid a session can now be created within the e-service or application. As the session logic is dependant on the implementation and may vary from system to system, so this is something integrator has to do itself. `AuthenticationIdentity` can be helpful for obtaining information about the authenticated person when constructing the session.
 
 ```java
 AuthenticationIdentity identity = authenticationResult.getAuthenticationIdentity();
