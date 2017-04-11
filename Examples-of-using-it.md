@@ -11,6 +11,8 @@ client.setRelyingPartyName("DEMO");
 client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 ```
 
+The production environment host URL, relying party UUID and name are fixed in the Smart-ID service agreement.
+
 ## Example of authentication
 
 ### Getting the authentication response
@@ -22,7 +24,7 @@ NationalIdentity identity = new NationalIdentity("EE", "31111111111");
 // For security reasons a new hash value must be created for each new authentication request
 AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
 
-String verificationCode = authenticationHash.calculateVerificationCode());
+String verificationCode = authenticationHash.calculateVerificationCode();
 
 SmartIdAuthenticationResponse authenticationResponse = client
     .createAuthentication()
@@ -42,7 +44,7 @@ String documentNumber = "PNOEE-1111111111-XXXX-XX";
 
 AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
 
-String verificationCode = authenticationHash.calculateVerificationCode());
+String verificationCode = authenticationHash.calculateVerificationCode();
 
 SmartIdAuthenticationResponse authenticationResponse = client
     .createAuthentication()
@@ -64,6 +66,15 @@ boolean isValid = authenticationResult.isValid();
 List <String> errors = authenticationResult.getErrors();
 ```
 
+When the authentication result is valid a session can now be created within the e-service or application. As the session logic and implementation may be different from system to system, this is something integrator has to do itself. `AuthenticationIdentity` can be helpful for obtaining information about the authenticated person when constructing the session.
+
+```java
+AuthenticationIdentity identity = authenticationResult.getAuthenticationIdentity();
+String givenName = identity.getGivenName(); // e.g. Mari-Liis"
+String surName = identity.getSurName(); // e.g. "Männik"
+String identityCode = identity.getIdentityCode(); // e.g. "47101010033"
+String getCountry = identity.getCountry(); // e.g. "EE"
+```
 
 ## Examples of creating signature
 
