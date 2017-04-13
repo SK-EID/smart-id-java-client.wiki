@@ -134,8 +134,8 @@ NationalIdentity identity = new NationalIdentity("EE", "31111111111");
 
 SmartIdCertificate certificateResponse = client
     .getCertificate()
-    .withDocumentNumber(documentNumber)
     .withNationalIdentity(identity)
+    .withCertificateLevel("ADVANCED")
     .fetch();
 
 String documentNumber = certificateResponse.getDocumentNumber();
