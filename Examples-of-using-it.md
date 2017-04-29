@@ -124,6 +124,8 @@ byte[] signature = signature.getValue();
 
 1) Initiate certificate choice between multiple signing certificates the user may hold on his/her different mobile devices.
 
+>**Note** that the certificate choosing process (before the actual singing) is necessary for the AdES-style digital signatures which require knowledge of the certificate beforehand.
+
 ```java
 SmartIdClient client = new SmartIdClient();
 client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
@@ -141,8 +143,6 @@ SmartIdCertificate certificateResponse = client
 X509Certificate signersCertificate = certificateResponse.getCertificate() // get the signer's certificate
 String documentNumber = certificateResponse.getDocumentNumber();
 ```
-
->**Note** that the certificate choosing process (before the actual singing) is necessary for the AdES-style digital signatures which require knowledge of the certificate beforehand.
 
 2) Create the signature with the chosen certificate.
 
