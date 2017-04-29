@@ -122,8 +122,6 @@ byte[] signature = signature.getValue();
 
 ### Example of choosing a specific (device) certificate and then using it to create a signature
 
->**Note** that the certificate choosing process (before the actual singing) is necessary for the AdES-style digital signatures which require knowledge of the certificate beforehand.
-
 1) Initiate certificate choice between multiple signing certificates the user may hold on his/her different mobile devices.
 
 ```java
@@ -143,6 +141,8 @@ SmartIdCertificate certificateResponse = client
 X509Certificate signersCertificate = certificateResponse.getCertificate() // get the signer's certificate
 String documentNumber = certificateResponse.getDocumentNumber();
 ```
+
+>**Note** that the certificate choosing process (before the actual singing) is necessary for the AdES-style digital signatures which require knowledge of the certificate beforehand.
 
 2) Create the signature with the chosen certificate.
 
