@@ -140,6 +140,7 @@ SmartIdCertificate certificateResponse = client
     .withCertificateLevel("ADVANCED")
     .fetch();
 
+X509Certificate signersCertificate = certificateResponse.getCertificate() // get the signer's certificate
 String documentNumber = certificateResponse.getDocumentNumber();
 ```
 
