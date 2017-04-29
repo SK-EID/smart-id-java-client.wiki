@@ -122,7 +122,7 @@ byte[] signature = signature.getValue();
 
 ### Example of choosing a specific (device) certificate and then using it to create a signature
 
->**Note** that certificate choosing process (before the actual singing) is necessary for AdES-style digital signatures which require knowledge of the certificate.
+>**Note** that certificate choosing process (before the actual singing) is necessary for the AdES-style digital signatures which require knowledge of the certificate.
 
 1) Initiate certificate choice between multiple signing certificates the user may hold on his/her different mobile devices.
 
