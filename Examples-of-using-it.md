@@ -138,7 +138,7 @@ NationalIdentity identity = new NationalIdentity("EE", "31111111111");
 SmartIdCertificate certificateResponse = client
     .getCertificate()
     .withNationalIdentity(identity)
-    .withCertificateLevel("ADVANCED")
+    .withCertificateLevel("QUALIFIED")
     .fetch();
 
 X509Certificate signersCertificate = certificateResponse.getCertificate() // get the signer's certificate
