@@ -40,7 +40,7 @@ SmartIdAuthenticationResponse authenticationResponse = client
 In addition to national identity there is also possibilty to authenticate with document number:
 
 ```java
-String documentNumber = "PNOEE-1111111111-XXXX-XX";
+String documentNumber = "PNOEE-3111111111-XXXX-XX";
 
 AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
 
