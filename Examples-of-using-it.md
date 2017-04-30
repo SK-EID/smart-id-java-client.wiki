@@ -28,7 +28,7 @@ String verificationCode = authenticationHash.calculateVerificationCode();
 
 SmartIdAuthenticationResponse authenticationResponse = client
     .createAuthentication()
-    .withNationalIdentity(identity) // or with document number: .withDocumentNumber("PNOEE-3111111111-XXXX-XX")
+    .withNationalIdentity(identity)
     .withAuthenticationHash(authenticationHash)
     .withCertificateLevel("QUALIFIED") // Certificate level can either be "QUALIFIED" or "ADVANCED"
     .authenticate();
