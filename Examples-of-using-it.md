@@ -167,22 +167,38 @@ byte[] signature = signature.getValue();
 
 ## Network connection configuration of the client
 
+Under the hood each operation (authentication, choosing certificate and signing) consist of 2 request steps:
+
+* Initiation request
+* Session status request
+
+Session status request by default is a long poll method, meaning the request method might not return until a timeout expires. Caller can tune each poll's timeout value in milliseconds inside the bounds set by service operator to turn it into a short poll.
+
+Example:
+
+```java
+SmartIdClient client = new SmartIdClient();
+// ...
+client.setSessionStatusResponseSocketOpenTime(TimeUnit.SECONDS, 5L); // sets the timeout for each session status poll
+client.setPollingSleepTimeout(TimeUnit.SECONDS, 1L) // sets the pause between each session status poll
+```
+
 As Smart-ID Java client uses Jersey client for network communication underneath, we've exposed Jersey API for network connection configuration.
 
-Here's an example how to configure custom socket timeouts for the Smart-ID client:
+Here's an example how to configure HTTP connector's custom socket timeouts for the Smart-ID client:
 
 ```java
 SmartIdClient client = new SmartIdClient();
 // ...
 
 ClientConfig clientConfig = new ClientConfig();
-clientConfig.property(ClientProperties.CONNECT_TIMEOUT, 5000);
-clientConfig.property(ClientProperties.READ_TIMEOUT, 5000);
+clientConfig.property(ClientProperties.CONNECT_TIMEOUT, 30000);
+clientConfig.property(ClientProperties.READ_TIMEOUT, 30000);
 
 client.setNetworkConnectionConfig(clientConfig);
 ```
 
-And here's an example how to use Apache Http Client with custom timeouts as the HTTP connector instead of the default `HttpUrlConnection`:
+And here's an example how to use Apache Http Client with custom socket timeouts as the HTTP connector instead of the default `HttpUrlConnection`:
 
 ```java
 SmartIdClient client = new SmartIdClient();
@@ -190,9 +206,9 @@ SmartIdClient client = new SmartIdClient();
 
 ClientConfig clientConfig = new ClientConfig().connectorProvider(new ApacheConnectorProvider());
 RequestConfig reqConfig = RequestConfig.custom()
-    .setConnectTimeout(5000)
-    .setSocketTimeout(5000)
-    .setConnectionRequestTimeout(5000)
+    .setConnectTimeout(30000)
+    .setSocketTimeout(30000)
+    .setConnectionRequestTimeout(30000)
     .build();
 clientConfig.property(ApacheClientProperties.REQUEST_CONFIG, reqConfig);
 
