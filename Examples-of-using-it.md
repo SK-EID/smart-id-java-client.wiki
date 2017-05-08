@@ -192,7 +192,7 @@ SmartIdClient client = new SmartIdClient();
 // ...
 
 ClientConfig clientConfig = new ClientConfig();
-clientConfig.property(ClientProperties.CONNECT_TIMEOUT, 30000);
+clientConfig.property(ClientProperties.CONNECT_TIMEOUT, 5000);
 clientConfig.property(ClientProperties.READ_TIMEOUT, 30000);
 
 client.setNetworkConnectionConfig(clientConfig);
@@ -206,11 +206,13 @@ SmartIdClient client = new SmartIdClient();
 
 ClientConfig clientConfig = new ClientConfig().connectorProvider(new ApacheConnectorProvider());
 RequestConfig reqConfig = RequestConfig.custom()
-    .setConnectTimeout(30000)
+    .setConnectTimeout(5000)
     .setSocketTimeout(30000)
-    .setConnectionRequestTimeout(30000)
+    .setConnectionRequestTimeout(5000)
     .build();
 clientConfig.property(ApacheClientProperties.REQUEST_CONFIG, reqConfig);
 
 client.setNetworkConnectionConfig(clientConfig);
 ```
+
+> Keep in mind that the HTTP connector timeout of waiting for data shouldn't be normally less than the timeout for session status poll.
