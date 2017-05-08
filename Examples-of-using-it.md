@@ -19,7 +19,7 @@ The production environment host URL, relying party UUID and name are fixed in th
 
 ```java
 // consists of country and personal identity code
-NationalIdentity identity = new NationalIdentity("EE", "31111111111");
+NationalIdentity nationalIdentity = new NationalIdentity("EE", "31111111111");
 
 // For security reasons a new hash value must be created for each new authentication request
 AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
@@ -28,7 +28,7 @@ String verificationCode = authenticationHash.calculateVerificationCode();
 
 SmartIdAuthenticationResponse authenticationResponse = client
     .createAuthentication()
-    .withNationalIdentity(identity)
+    .withNationalIdentity(nationalIdentity)
     .withAuthenticationHash(authenticationHash)
     .withCertificateLevel("QUALIFIED") // Certificate level can either be "QUALIFIED" or "ADVANCED"
     .authenticate();
@@ -69,11 +69,11 @@ List <String> errors = authenticationResult.getErrors();
 When the authentication result is valid a session can now be created within the e-service or application. As the session logic is dependant on the implementation and may vary from system to system, so this is something integrator has to do itself. `AuthenticationIdentity` can be helpful for obtaining information about the authenticated person when constructing the session.
 
 ```java
-AuthenticationIdentity identity = authenticationResult.getAuthenticationIdentity();
-String givenName = identity.getGivenName(); // e.g. Mari-Liis"
-String surName = identity.getSurName(); // e.g. "Männik"
-String identityCode = identity.getIdentityCode(); // e.g. "47101010033"
-String getCountry = identity.getCountry(); // e.g. "EE"
+AuthenticationIdentity authIdentity = authenticationResult.getAuthenticationIdentity();
+String givenName = authIdentity.getGivenName(); // e.g. Mari-Liis"
+String surName = authIdentity.getSurName(); // e.g. "Männik"
+String identityCode = authIdentity.getIdentityCode(); // e.g. "47101010033"
+String country = authIdentity.getCountry(); // e.g. "EE"
 ```
 
 ## Examples of creating signature
