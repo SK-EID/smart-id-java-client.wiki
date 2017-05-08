@@ -153,7 +153,7 @@ hashToSign.setHashType(HashType.SHA256);
 hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");;
 
 // to display the verification code
-String verificationCode = dataToSign.calculateVerificationCode();
+String verificationCode = hashToSign.calculateVerificationCode();
 
 SmartIdSignature signature = client
     .createSignature()
