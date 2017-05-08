@@ -78,48 +78,6 @@ String country = authIdentity.getCountry(); // e.g. "EE"
 
 ## Examples of creating signature
 
-### Example of creating signature from existing hash
-
-```java
-SignableHash hashToSign = new SignableHash();
-hashToSign.setHashType(HashType.SHA256);
-hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");
-
-String verificationCode = hashToSign.calculateVerificationCode();
-
-SmartIdSignature signature = client
-    .createSignature()
-    .withDocumentNumber(documentNumber)
-    .withSignableHash(hashToSign)
-    .withCertificateLevel("QUALIFIED") // Certificate level can either be "QUALIFIED" or "ADVANCED"
-    .sign();
-
-byte[] signature = signature.getValue();
-```
-
->**Note** that `verificationCode` should be displayed on the web page or some sort of web service.
-
-### Example of creating signature from unhashed data
-
-This is good case when we have some data that we want to sign, but it isn't transformed into a hash yet.
-We can use `SignableData`, provide it with the wanted hash algorithm and the client will deal with hashing for you.
-
-```java
-SignableData dataToSign = new SignableData("Some raw data to sign".getBytes());
-dataToSign.setHashType(HashType.SHA256);
-
-String verificationCode = dataToSign.calculateVerificationCode();
-
-SmartIdSignature signature = client
-    .createSignature()
-    .withDocumentNumber(documentNumber)
-    .withSignableData(dataToSign)
-    .withCertificateLevel("QUALIFIED")
-    .sign();
-
-byte[] signature = signature.getValue();
-```
-
 ### Example of choosing a specific (device) certificate and then using it to create a signature
 
 >**Note** that the certificate choosing process (before the actual singing) is necessary for the AdES-style digital signatures which require knowledge of the certificate beforehand.
@@ -159,6 +117,48 @@ SmartIdSignature signature = client
     .createSignature()
     .withDocumentNumber(documentNumber)
     .withSignableHash(hashToSign)
+    .withCertificateLevel("QUALIFIED")
+    .sign();
+
+byte[] signature = signature.getValue();
+```
+
+### Example of creating signature from existing hash
+
+```java
+SignableHash hashToSign = new SignableHash();
+hashToSign.setHashType(HashType.SHA256);
+hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");
+
+String verificationCode = hashToSign.calculateVerificationCode();
+
+SmartIdSignature signature = client
+    .createSignature()
+    .withDocumentNumber(documentNumber)
+    .withSignableHash(hashToSign)
+    .withCertificateLevel("QUALIFIED") // Certificate level can either be "QUALIFIED" or "ADVANCED"
+    .sign();
+
+byte[] signature = signature.getValue();
+```
+
+>**Note** that `verificationCode` should be displayed on the web page or some sort of web service.
+
+### Example of creating signature from unhashed data
+
+This is good case when we have some data that we want to sign, but it isn't transformed into a hash yet.
+We can use `SignableData`, provide it with the wanted hash algorithm and the client will deal with hashing for you.
+
+```java
+SignableData dataToSign = new SignableData("Some raw data to sign".getBytes());
+dataToSign.setHashType(HashType.SHA256);
+
+String verificationCode = dataToSign.calculateVerificationCode();
+
+SmartIdSignature signature = client
+    .createSignature()
+    .withDocumentNumber(documentNumber)
+    .withSignableData(dataToSign)
     .withCertificateLevel("QUALIFIED")
     .sign();
 
