@@ -175,7 +175,7 @@ Here's an example how to configure custom socket timeouts for the Smart-ID clien
 SmartIdClient client = new SmartIdClient();
 // ...
 
-ClientConfig clientConfig = new ClientConfig());
+ClientConfig clientConfig = new ClientConfig();
 clientConfig.property(ClientProperties.CONNECT_TIMEOUT, 5000);
 clientConfig.property(ClientProperties.READ_TIMEOUT, 5000);
 
