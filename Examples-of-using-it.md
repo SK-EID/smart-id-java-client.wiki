@@ -113,14 +113,14 @@ hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");;
 // to display the verification code
 String verificationCode = hashToSign.calculateVerificationCode();
 
-SmartIdSignature signature = client
+SmartIdSignature smartIdSignature = client
     .createSignature()
     .withDocumentNumber(documentNumber)
     .withSignableHash(hashToSign)
     .withCertificateLevel("QUALIFIED")
     .sign();
 
-byte[] signature = signature.getValue();
+byte[] signature = smartIdSignature.getValue();
 ```
 
 ### Example of creating signature from existing hash
@@ -132,14 +132,14 @@ hashToSign.setHashInBase64("0nbgC2fVdLVQFZJdBbmG7oPoElpCYsQMtrY0c0wKYRg=");
 
 String verificationCode = hashToSign.calculateVerificationCode();
 
-SmartIdSignature signature = client
+SmartIdSignature smartIdSignature = client
     .createSignature()
     .withDocumentNumber(documentNumber)
     .withSignableHash(hashToSign)
     .withCertificateLevel("QUALIFIED") // Certificate level can either be "QUALIFIED" or "ADVANCED"
     .sign();
 
-byte[] signature = signature.getValue();
+byte[] signature = smartIdSignature.getValue();
 ```
 
 >**Note** that `verificationCode` should be displayed on the web page or some sort of web service.
@@ -155,14 +155,14 @@ dataToSign.setHashType(HashType.SHA256);
 
 String verificationCode = dataToSign.calculateVerificationCode();
 
-SmartIdSignature signature = client
+SmartIdSignature smartIdSignature = client
     .createSignature()
     .withDocumentNumber(documentNumber)
     .withSignableData(dataToSign)
     .withCertificateLevel("QUALIFIED")
     .sign();
 
-byte[] signature = signature.getValue();
+byte[] signature = smartIdSignature.getValue();
 ```
 
 ## Network connection configuration of the client
