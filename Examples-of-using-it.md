@@ -215,4 +215,4 @@ clientConfig.property(ApacheClientProperties.REQUEST_CONFIG, reqConfig);
 client.setNetworkConnectionConfig(clientConfig);
 ```
 
-> Keep in mind that the HTTP connector timeout of waiting for data shouldn't be normally less than the timeout for session status poll.
+> Keep in mind that the HTTP connector timeout of waiting for data shouldn't normally be less than the timeout for session status poll.
