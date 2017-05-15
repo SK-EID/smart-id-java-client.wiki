@@ -1,4 +1,4 @@
-# How to use it against demo environment
+## How to use it against demo environment
 
 1) Configuring the client with demo environment specific parameters
 
