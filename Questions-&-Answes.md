@@ -14,11 +14,14 @@ This happens when no appropriate SLF4J binding could be found on the class path.
 
 ## If SSLHandshakeException error show up on the logs
 
-if you see following exception:
+It also may happen that you see following exception:
 
 ```bash
 Exception in thread "main" javax.ws.rs.ProcessingException: javax.net.ssl.SSLHandshakeException: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 	at org.glassfish.jersey.client.internal.HttpUrlConnector.apply(HttpUrlConnector.java:287)
 	at org.glassfish.jersey.client.ClientRuntime.invoke(ClientRuntime.java:252)
 	at org.glassfish.jersey.client.JerseyInvocation$2.call(JerseyInvocation.java:701)
+	....
 ```
+
+This means that the client can't establish a trusted certificate chain. Currently Smart-ID backend uses **KLASS3-SK 2010** certificate for TLS connections, but the Java installations default trusted certs file doesn't contain it's root certificate. You can solve this problem by adding **EE Certification Centre Root CA** into the trusted certificate file (usually located at: _$JAVA_HOME/jre/lib/security/cacerts_)
