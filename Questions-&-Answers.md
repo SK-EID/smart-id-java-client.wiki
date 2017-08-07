@@ -28,4 +28,4 @@ This means that the client can't establish a trusted certificate chain during SS
 
 When the problem still persists, that probably means that there's a issue with Server Name Indication (SNI).
 The SNI bug comes from JDK, which was patched as of Java 8, Update 141.
-The solution is to update Java installation to Java 8, Update 141 or later. 
+The solution is to update Java installation to Java 8, Update 141 or later versions. 
