@@ -27,4 +27,5 @@ Exception in thread "main" javax.ws.rs.ProcessingException: javax.net.ssl.SSLHan
 This means that the client can't establish a trusted certificate chain. Currently Smart-ID backend uses **KLASS3-SK 2010** certificate for TLS connections, but the Java installations' default trusted certificates file doesn't contain it's root certificate. You can solve this problem by adding **EE Certification Centre Root CA** into the trusted certificate file (usually located at: _$JAVA_HOME/jre/lib/security/cacerts_)
 
 When the problem still persists, that probably means that there's a issue with Server Name Indication (SNI).
-The SNI bug comes from JDK, which was patched in the Java 8, Update 141 ( [Release notes](http://www.oracle.com/technetwork/java/javase/8all-relnotes-2226344.html#R180_141) ).
+The SNI bug comes from JDK, which was patched in the Java 8, Update 141.
+The solution is to update Java installation to Java 8, Update 141 or later. 
