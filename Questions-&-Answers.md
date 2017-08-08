@@ -12,7 +12,7 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 
 This happens when no appropriate SLF4J binding could be found on the class path. Placing one (and only one) of slf4j-nop.jar slf4j-simple.jar, slf4j-log4j12.jar, slf4j-jdk14.jar or logback-classic.jar on the class path should solve the problem.
 
-## If SSLHandshakeException error show up in the logs
+## If SSLHandshakeException error shows up in the logs
 
 It also may happen that you see following exception:
 
