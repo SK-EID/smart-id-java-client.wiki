@@ -26,3 +26,5 @@ AuthenticationResponseValidator validator = new AuthenticationResponseValidator(
 validator.clearTrustedCACertificates();
 validator.addTrustedCACertificate(certificateBytes);
 ```
+
+3) There is also possibility to replace **trusted_certificates.jks** with keystore containing TEST certificates, obtainable from [here](https://github.com/SK-EID/smart-id-java-client/blob/master/src/test/resources/trusted_certificates.jks)
