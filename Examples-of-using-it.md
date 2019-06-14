@@ -19,7 +19,7 @@ The production environment host URL, relying party UUID and name are fixed in th
 
 ```java
 // consists of country and personal identity code
-NationalIdentity nationalIdentity = new NationalIdentity("EE", "31111111111");
+NationalIdentity nationalIdentity = new NationalIdentity("EE", "10101010005");
 
 // For security reasons a new hash value must be created for each new authentication request
 AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
@@ -40,7 +40,7 @@ SmartIdAuthenticationResponse authenticationResponse = client
 In addition to national identity there is also possibilty to authenticate with document number:
 
 ```java
-String documentNumber = "PNOEE-3111111111-XXXX-XX";
+String documentNumber = "PNOEE-10101010005-Z1B2-Q";
 
 AuthenticationHash authenticationHash = AuthenticationHash.generateRandomHash();
 
@@ -91,7 +91,7 @@ client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
 client.setRelyingPartyName("DEMO");
 client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
 
-NationalIdentity nationalIdentity = new NationalIdentity("EE", "31111111111");
+NationalIdentity nationalIdentity = new NationalIdentity("EE", "10101010005");
 
 SmartIdCertificate certificateResponse = client
     .getCertificate()
@@ -216,3 +216,6 @@ client.setNetworkConnectionConfig(clientConfig);
 ```
 
 > Keep in mind that the HTTP connector timeout of waiting for data shouldn't normally be less than the timeout for session status poll.
+
+## Test accounts
+[Test accounts for automated testing](https://github.com/SK-EID/smart-id-documentation/wiki/Environment-technical-parameters#test-accounts-for-automated-testing)
