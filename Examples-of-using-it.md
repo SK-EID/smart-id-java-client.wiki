@@ -217,5 +217,32 @@ client.setNetworkConnectionConfig(clientConfig);
 
 > Keep in mind that the HTTP connector timeout of waiting for data shouldn't normally be less than the timeout for session status poll.
 
+## JAXWS RS
+### Example of creating a client with configured ssl context on jboss
+```
+ResteasyClient client = new ResteasyClientBuilder()
+    .sslContext(SmartIdClient.createSslContext(Arrays.asList("pem cert 1", "pem cert 2")))
+    .build();
+
+SmartIdClient client = new SmartIdClient();
+client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
+client.setRelyingPartyName("DEMO");
+client.setConfiguredClient(client);
+client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
+```
+
+### Example of creating a client with configured proxy on jboss
+```
+ResteasyClient client = new ResteasyClientBuilder()
+    .defaultProxy("localhost", 8080, "http")
+    .build();
+
+SmartIdClient client = new SmartIdClient();
+client.setRelyingPartyUUID("00000000-0000-0000-0000-000000000000");
+client.setRelyingPartyName("DEMO");
+client.setConfiguredClient(client);
+client.setHostUrl("https://sid.demo.sk.ee/smart-id-rp/v1/");
+```
+
 ## Test accounts
 [Test accounts for automated testing](https://github.com/SK-EID/smart-id-documentation/wiki/Environment-technical-parameters#test-accounts-for-automated-testing)
