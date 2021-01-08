@@ -24,7 +24,7 @@ Exception in thread "main" javax.ws.rs.ProcessingException: javax.net.ssl.SSLHan
 	....
 ```
 
-This means that the client can't establish a trusted certificate chain during SSL handshake phase. Currently Smart-ID backend uses **KLASS3-SK 2010** certificate for SSL connections, but Java installations' default trusted certificates file doesn't contain it's root certificate. You can solve this problem by adding **EE Certification Centre Root CA** certificate into the trusted certificate file (usually located at: _$JAVA_HOME/jre/lib/security/cacerts_)
+This means that the client can't establish a trusted certificate chain during SSL handshake phase. Currently Smart-ID back-end uses **DigiCert SHA2 Secure Server CA** certificate for SSL connections, but Java installations' default trusted certificates file doesn't contain it's root certificate. You can solve this problem by adding **DigiCert Global Root CA** certificate into the trusted certificate file (usually located at: _$JAVA_HOME/jre/lib/security/cacerts_)
 
 When the problem still persists, that probably means that there's a issue with Server Name Indication (SNI).
 The SNI bug comes from JDK, which according to the [official ticket](https://bugs.openjdk.java.net/browse/JDK-8144566) existed since **Java 8, Update 66** version was patched in **Java 8, Update 141**. 
